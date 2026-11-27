@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:name="android.hardware.usb.host" android:required="true" />
+
+    <!-- USB_DEVICE_ATTACHED のフィルタは付けない（装着時に自動起動・既定アプリ化させない） -->
+    <application
+        android:label="Kishi Dump"
+        android:theme="@style/DumpTheme">
+        <activity
+            android:name=".DumpActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,16 @@
+/vendor/
+/local/
+/dist/
+
+build/
+.gradle/
+.kotlin/
+local.properties
+*.iml
+.idea/
+__pycache__/
+*.pyc
+
+# 作業用
+*.apk
+.DS_Store
