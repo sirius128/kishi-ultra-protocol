@@ -1,4 +1,58 @@
+<a id="english"></a>
+
 # kishi-protocol
+
+**English** | [日本語](#japanese)
+
+A repository of technical research and verification tools for controlling the haptics (vibration) and LEDs of the Razer Kishi Ultra (codename: Denise T1) from your own software.
+
+This is a record of independent technical verification performed on hardware in hand. It is not official Razer information, and this project is not affiliated with Razer Inc. in any way.
+
+## Key findings
+
+- **LED control**: The LEDs can be controlled with the 90-byte HID Feature report (Protocol 2.5) shared across Razer products.
+- **Haptics**: The controller does not stream raw PCM audio. Instead, a 15-byte frame (holding amplitude and frequency for 4 points on each of the L/R channels) is sent to the Haptics interface every 60 ms. Vibration driven by hand-built frames has been confirmed on a real Android device.
+- **Persistent settings**: Haptics settings are stored on the controller itself. If the gain or EQ is overwritten with 0, the controller stops vibrating no matter which app drives it (this actually happened during the investigation).
+
+See [docs/protocol.md](docs/protocol.md) for the full specification and for how to recover from overwritten settings.
+
+## Repository layout
+
+| Path | Description |
+|---|---|
+| `docs/protocol.md` | Protocol specification |
+| `docs/device_report.json` | Device report read from the real device (also used as encoder input by the harness) |
+| `android/` | Two Android verification apps (see [android/README.md](android/README.md)) |
+| `android/dump/` | **Kishi Dump**: a read-only app that only reads the settings stored in the controller |
+| `android/probe/` | **Kishi Probe**: an app for testing vibration and LEDs (includes the ability to write settings) |
+| `harness/` | A harness that calls the Razer SDK (`libRazer_IoT_SDK.so`) without a controller attached (see [harness/README.md](harness/README.md)) |
+| `tools/kp.sh` | Shell script for driving Kishi Probe over `adb` |
+| `tools/build_dist.sh` | Script that builds both Android apps and writes the APKs to `dist/` |
+
+`vendor/` (third-party files) and `dist/` (built APKs) are not tracked by Git.
+
+## Usage
+
+```sh
+tools/build_dist.sh
+adb install -r dist/kishi-dump-0.1.apk
+```
+
+See [android/README.md](android/README.md) for installation steps and detailed instructions.
+
+## Cautions
+
+- Kishi Probe and some scripts under `tools/` overwrite settings stored on the controller. Always back up the current settings with Kishi Dump before writing anything.
+- Do not send `Set` commands whose specification and behavior are not well understood. In particular, never send reset or DFU commands ([protocol.md](docs/protocol.md) §3.4).
+- Use the code and tools in this repository at your own risk.
+
+---
+
+<a id="japanese"></a>
+
+# kishi-protocol
+
+[English](#english) | **日本語**
 
 Razer Kishi Ultra（コードネーム：Denise T1）の振動（ハプティクス）と LED を、自作のソフトウェアから制御するための技術調査と検証ツールをまとめたリポジトリです。
 
