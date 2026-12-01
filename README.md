@@ -46,6 +46,10 @@ See [android/README.md](android/README.md) for installation steps and detailed i
 - Do not send `Set` commands whose specification and behavior are not well understood. In particular, never send reset or DFU commands ([protocol.md](docs/protocol.md) §3.4).
 - Use the code and tools in this repository at your own risk.
 
+## License
+
+[MIT License](LICENSE). Razer, Kishi and Interhaptics are trademarks of their respective owners. Razer's SDK libraries and configuration files are not covered by this license and are not included in this repository.
+
 ---
 
 <a id="japanese"></a>
@@ -95,3 +99,7 @@ adb install -r dist/kishi-dump-0.1.apk
 - Kishi Probe および `tools/` 配下の一部スクリプトは、コントローラー本体に保存されている設定値を書き換えます。書き込みを行う前に、必ず Kishi Dump で現在の設定値をバックアップしてください。
 - 仕様や挙動が十分に把握できていない `Set` 系コマンドは送信しないでください。特にリセット系や DFU 系のコマンド（[protocol.md](docs/protocol.md) §3.4）は絶対に送らないでください。
 - 本リポジトリのコードやツールの使用は自己責任でお願いします。
+
+## ライセンス
+
+[MIT License](LICENSE) です。Razer、Kishi、Interhaptics は各社の商標です。Razer の SDK ライブラリや設定ファイルは本ライセンスの対象外であり、本リポジトリにも含まれていません。
